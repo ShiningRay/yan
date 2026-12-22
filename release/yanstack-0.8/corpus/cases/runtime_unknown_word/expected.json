@@ -1,8 +1,0 @@
-{
-  "args": [
-    "source.yan"
-  ],
-  "exitCode": 1,
-  "stdout": "",
-  "stderr": "运行错误：source.yan:1:1: 未知用户词《不存在》\n"
-}

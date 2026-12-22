@@ -1,8 +1,0 @@
-{
-  "args": [
-    "source.yan"
-  ],
-  "exitCode": 1,
-  "stdout": "",
-  "stderr": "运行错误：source.yan:1:2: 「加」需要2个栈值，当前只有1个\n"
-}

@@ -1,8 +1,0 @@
-{
-  "args": [
-    "source.yan"
-  ],
-  "exitCode": 1,
-  "stdout": "",
-  "stderr": "运行错误：source.yan:1:7: 「取」的序号越界：5，向量长度 2\n"
-}

@@ -1,8 +1,0 @@
-{
-  "args": [
-    "source.yan"
-  ],
-  "exitCode": 1,
-  "stdout": "",
-  "stderr": "运行错误：source.yan:1:6: 「串」的字节不是合法 UTF-8\n"
-}

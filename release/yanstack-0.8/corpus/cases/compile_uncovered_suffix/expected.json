@@ -1,8 +1,0 @@
-{
-  "args": [
-    "source.yan"
-  ],
-  "exitCode": 1,
-  "stdout": "",
-  "stderr": "编译错误：source.yan:1:32: 裸词串《甲乙丙》在「丙」处无法按词典最长匹配完成切分\n"
-}
