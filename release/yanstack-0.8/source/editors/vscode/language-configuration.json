@@ -1,0 +1,64 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ],
+    [
+      "《",
+      "》"
+    ],
+    [
+      "「",
+      "」"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "[",
+      "close": "]"
+    },
+    {
+      "open": "{",
+      "close": "}"
+    },
+    {
+      "open": "《",
+      "close": "》"
+    },
+    {
+      "open": "「",
+      "close": "」"
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ],
+    [
+      "《",
+      "》"
+    ],
+    [
+      "「",
+      "」"
+    ]
+  ],
+  "wordPattern": "[\\p{L}_][\\p{L}\\p{N}_]*",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:词|公词)?《.*》——\\s*$",
+    "decreaseIndentPattern": "^\\s*毕。\\s*$"
+  }
+}

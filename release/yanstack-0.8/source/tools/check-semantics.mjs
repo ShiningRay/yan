@@ -60,7 +60,7 @@ function runCli(args) {
 
 // 1. 版本：清单 = 实现 = SPEC 标题。
 check(manifest.version === VERSION, `版本：清单 ${manifest.version} 与实现 ${VERSION} 不一致`);
-check(spec.includes(`# 言栈 ${manifest.version} 语言规范`), "SPEC 标题版本与清单不一致");
+check(spec.includes(`# Yan ${manifest.version} 语言规范`), "SPEC 标题版本与清单不一致");
 
 // 2. 值类型：清单名称与实现实际运行值一一对应。
 const expectedValueNames = ["integer", "string", "quotation", "vector"];

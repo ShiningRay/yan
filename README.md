@@ -186,6 +186,7 @@ node tools/diff-runner.mjs --cases pilot/cases \
 - `corpus/cases/`：黄金语料用例。
 - `pilot/cases/`：Wasm 试点差分用例。
 - `tools/`：清单校验、语料运行、AST 快照、Wasm 编码/符号分配/试点后端与 CLI。
+- `editors/vscode/`：VS Code 扩展清单、语言配置与 TextMate 语法 `syntaxes/yan.tmLanguage.json`（高亮定义/原语/模块/字符串/数字/注释）。
 - `PROGRESS.md`：自举与模块任务的进度记录。
 - `RUNTIME.md`：Wasm 运行时值布局契约（16 字节标签单元、堆对象、内存分区）。
 

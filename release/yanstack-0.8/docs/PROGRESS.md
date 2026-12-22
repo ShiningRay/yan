@@ -363,6 +363,7 @@
 - round 42：新增 `tools/verify-all.sh` 一键门禁（全套测试→发布构建→wasmtime 33例矩阵→失败边界→module-bundle→再构建→WASI清洁自举/SHA256SUMS），并写入 `CHANGE_GATES.md`。实际运行通过：267 tests、C1=592260、C2=C3=599261、矩阵 33/0失败、失败边界与模块bundle全过、发布包 142 文件校验全过。
 - round 43：将最新 CHANGE_GATES.md（含 verify-all.sh 说明）与 PROGRESS 同步进 release/yanstack-0.8（142 文件），verify-wasi.sh 与 SHA256SUMS 全部通过。
 - round 52（用户指示）：将正式语言名由 Yanstack/言栈改为 **Yan**；README/SPEC/BOOTSTRAP/MODULES/RUNTIME/CHANGE_GATES/STATUS 中文档名统一替换为 Yan，规范中的宿主模块名 `yanstack_host`→`yan_host`，README 加历史技术标识保留说明。未改文件名/代码标识符/语料期望，不需重建自举产物；重建发布包同步文档。
+- round 53（用户指示）：新增 VS Code 语法支持 `editors/vscode/`（`package.json`、`language-configuration.json`、`syntaxes/yan.tmLanguage.json`、README）与 `tests/vscode-grammar.test.mjs`；覆盖 `.yan` 扩展、定义/公词/库/引入/为、限定调用、原语、比较词、字符串、数字、分号/条件/括号及 `#` 行注释。 同步将 `editors/` 打入 release/source 快照；`tools/check-semantics.mjs` 的 SPEC 标题检查按新语言名 Yan 更新，全套测试 **268 通过 / 0 失败 / 0 跳过**（53.7s）。
 
 - round 30 刷新验证：新增 `tools/bootstrap-matrix-wasi.py`（wasmtime Python runner 并行跑 C1/C2/C3×33 例），刷新 `reports/bootstrap-matrix.json`：33 例 behaviorMatchAll=true/failures=0（29 编译型 + 4 编译错误）。两个独立构建刷新 `reports/bootstrap-repro.json`：C1 592260 sha256 `e1bfddf7dceee01c94132f5f59cf051c17760a631ca3d179d6f958a446da5782`；C2=C3 599261 sha256 `d2ea3cac59accab7d42f767627a8414035c545a8d1021d35b0448311d5f5e42c`，两次构建全等。刷新 `reports/clean-wasi.log`（C1→C2 1.36s、C2→C3 3.33s，无 Node PATH）与 `reports/bootstrap-failures.json`（allPassed=true）。重建 `release/yanstack-0.8/` 共 138 文件并验证 `verify-wasi.sh` 与 SHA256SUMS 全部通过。全套测试仍 265 通过。
 

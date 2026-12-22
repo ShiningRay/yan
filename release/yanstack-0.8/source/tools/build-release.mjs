@@ -38,6 +38,7 @@ for (const doc of ["SPEC.md", "BOOTSTRAP.md", "MODULES.md", "RUNTIME.md", "PROGR
 }
 cpSync(join(ROOT, "corpus"), join(OUT, "corpus"), { recursive: true });
 cpSync(join(ROOT, "lib"), join(OUT, "source", "lib"), { recursive: true });
+cpSync(join(ROOT, "editors"), join(OUT, "source", "editors"), { recursive: true });
 cpSync(join(ROOT, "tools"), join(OUT, "source", "tools"), { recursive: true });
 for (const file of ["core.mjs", "yanstack.mjs", "modules.mjs", "README.md"]) {
   cpSync(join(ROOT, file), join(OUT, "source", file));
