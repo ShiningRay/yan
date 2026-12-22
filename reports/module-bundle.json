@@ -1,0 +1,14 @@
+{
+  "bundle": "examples/modules/bundle-simple.yan",
+  "c1Exit": 0,
+  "c2Exit": 0,
+  "c1Stderr": "",
+  "c2Stderr": "",
+  "compiledBytes": 599261,
+  "compiledEqual": true,
+  "compiledSha256": "fa788bb2f30f16e4d7685ea6148c817b87e076a421de04c2e06bad4f03ae8b1c",
+  "runExit": 0,
+  "runStdout": "甲乙3\n",
+  "runStderr": "",
+  "passed": true
+}

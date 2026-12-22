@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "运行错误：source.yan:1:9: 「片」的区间越界：2..1，向量长度 2\n"
+}

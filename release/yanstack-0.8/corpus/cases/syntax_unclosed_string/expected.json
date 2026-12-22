@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "语法错误：source.yan:1:1: 字符串不能跨行或缺少」\n"
+}

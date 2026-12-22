@@ -1,0 +1,35 @@
+{
+  "allPassed": true,
+  "cases": [
+    {
+      "name": "syntax_error",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "stderr": "语法错误：source.yan:1:1: 孤立的「；」\n"
+    },
+    {
+      "name": "oversized_source",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "stderr": "源码超过模板占位符容量"
+    },
+    {
+      "name": "invalid_utf8_stdin",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "stderr": "WASI 运行陷阱：Wasm 执行中止\n"
+    },
+    {
+      "name": "deep_recursion",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "stderr": "WASI 运行陷阱：Wasm 执行中止\n"
+    },
+    {
+      "name": "broken_stdout",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "stderr": "WASI I/O 错误：fd_write(1) 失败：[Errno 32] Broken pipe\n"
+    }
+  ]
+}

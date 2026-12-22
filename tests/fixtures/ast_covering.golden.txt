@@ -1,0 +1,20 @@
+(program
+  (definition @1:1 "平方"
+    (primitive @1:8 "复")
+    (primitive @1:9 "乘"))
+  (literal @2:1 1)
+  (conditional @2:2
+    (then
+      (literal @2:3 2))
+    (else
+      (literal @2:5 3)))
+  (primitive @2:7 "！")
+  (quotation @3:1
+    (literal @3:2 4)
+    (vector @3:3
+      (literal 5)
+      (literal "六"))
+    (primitive @3:10 "调"))
+  (primitive @3:12 "！")
+  (call @4:1 "平方")
+  (bare @4:6 "平方"))

@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "语法错误：source.yan:1:3: 不允许空语句\n"
+}

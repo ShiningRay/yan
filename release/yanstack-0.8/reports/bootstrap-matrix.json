@@ -1,0 +1,1676 @@
+{
+  "runner": "wasmtime Python binding via tools/wasi-run.py",
+  "caseCount": 33,
+  "compiledCases": 29,
+  "compileErrorCases": 4,
+  "behaviorMatchAll": true,
+  "failures": [],
+  "rows": [
+    {
+      "case": "bigint",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "17130433f5510da9f8b72a59b62c0af95a57caa9dbdc4e78cfb78566c68d11cf",
+          "run": {
+            "exitCode": 0,
+            "stdout": "18014398509481986\n-1000000000000000000000000000000\n246913578024691357802469135780\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "17130433f5510da9f8b72a59b62c0af95a57caa9dbdc4e78cfb78566c68d11cf",
+          "run": {
+            "exitCode": 0,
+            "stdout": "18014398509481986\n-1000000000000000000000000000000\n246913578024691357802469135780\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "17130433f5510da9f8b72a59b62c0af95a57caa9dbdc4e78cfb78566c68d11cf",
+          "run": {
+            "exitCode": 0,
+            "stdout": "18014398509481986\n-1000000000000000000000000000000\n246913578024691357802469135780\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "18014398509481986\n-1000000000000000000000000000000\n246913578024691357802469135780\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "compile_duplicate_definition",
+      "kind": "compile-error",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 1,
+          "compileStderr": "编译错误：source.yan:1:10: 重复定义《甲》，词典编译存在歧义\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c2",
+          "compileExit": 1,
+          "compileStderr": "编译错误：source.yan:1:10: 重复定义《甲》，词典编译存在歧义\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c3",
+          "compileExit": 1,
+          "compileStderr": "编译错误：source.yan:1:10: 重复定义《甲》，词典编译存在歧义\n",
+          "compiledBytes": 0
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "编译错误：source.yan:1:10: 重复定义《甲》，词典编译存在歧义\n"
+      }
+    },
+    {
+      "case": "compile_uncovered_suffix",
+      "kind": "compile-error",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 1,
+          "compileStderr": "编译错误：source.yan:1:32: 裸词串《甲乙丙》在「丙」处无法按词典最长匹配完成切分\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c2",
+          "compileExit": 1,
+          "compileStderr": "编译错误：source.yan:1:32: 裸词串《甲乙丙》在「丙」处无法按词典最长匹配完成切分\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c3",
+          "compileExit": 1,
+          "compileStderr": "编译错误：source.yan:1:32: 裸词串《甲乙丙》在「丙」处无法按词典最长匹配完成切分\n",
+          "compiledBytes": 0
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "编译错误：source.yan:1:32: 裸词串《甲乙丙》在「丙」处无法按词典最长匹配完成切分\n"
+      }
+    },
+    {
+      "case": "crlf_line_endings",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9403e0736ffe640124cda57e0ce5f6253e1041c322fe585aeb2dafe46ef9b306",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9403e0736ffe640124cda57e0ce5f6253e1041c322fe585aeb2dafe46ef9b306",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9403e0736ffe640124cda57e0ce5f6253e1041c322fe585aeb2dafe46ef9b306",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "3\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_dfs",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9ab32792b8095ea5a15b677a90870f196374424ea32597bb3559c76ec4f36b4e",
+          "run": {
+            "exitCode": 0,
+            "stdout": "1\n2\n4\n5\n3\n6\n1\n2\n3\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9ab32792b8095ea5a15b677a90870f196374424ea32597bb3559c76ec4f36b4e",
+          "run": {
+            "exitCode": 0,
+            "stdout": "1\n2\n4\n5\n3\n6\n1\n2\n3\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9ab32792b8095ea5a15b677a90870f196374424ea32597bb3559c76ec4f36b4e",
+          "run": {
+            "exitCode": 0,
+            "stdout": "1\n2\n4\n5\n3\n6\n1\n2\n3\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "1\n2\n4\n5\n3\n6\n1\n2\n3\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_fibonacci",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "20f2fea3eabbb6e302b32486945a4817300b3be37b0f93239e78d80e316b055b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "20f2fea3eabbb6e302b32486945a4817300b3be37b0f93239e78d80e316b055b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "20f2fea3eabbb6e302b32486945a4817300b3be37b0f93239e78d80e316b055b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_grade",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "ce05ed569fc9a49ca63132cce7d6af6481489632cc91c065182b86594132500f",
+          "run": {
+            "exitCode": 0,
+            "stdout": "优秀\n及格\n不及格\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "ce05ed569fc9a49ca63132cce7d6af6481489632cc91c065182b86594132500f",
+          "run": {
+            "exitCode": 0,
+            "stdout": "优秀\n及格\n不及格\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "ce05ed569fc9a49ca63132cce7d6af6481489632cc91c065182b86594132500f",
+          "run": {
+            "exitCode": 0,
+            "stdout": "优秀\n及格\n不及格\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "优秀\n及格\n不及格\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_longest_match",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "2a0373807dde8d0bc79a82db14c595984de9a6e90111c3c2e905885fa5a2df2b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n2\n1\n1\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "2a0373807dde8d0bc79a82db14c595984de9a6e90111c3c2e905885fa5a2df2b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n2\n1\n1\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "2a0373807dde8d0bc79a82db14c595984de9a6e90111c3c2e905885fa5a2df2b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n2\n1\n1\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "3\n2\n1\n1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_quicksort",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "668514ff31d7ba92dc51ac52410e9bd5594b13842c75a6504984d3755e47bfce",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{}\n{1}\n{0 1 2 3 3 5 6 7 8 9}\n{-9 -2 0 4 5}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "668514ff31d7ba92dc51ac52410e9bd5594b13842c75a6504984d3755e47bfce",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{}\n{1}\n{0 1 2 3 3 5 6 7 8 9}\n{-9 -2 0 4 5}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "668514ff31d7ba92dc51ac52410e9bd5594b13842c75a6504984d3755e47bfce",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{}\n{1}\n{0 1 2 3 3 5 6 7 8 9}\n{-9 -2 0 4 5}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "{}\n{1}\n{0 1 2 3 3 5 6 7 8 9}\n{-9 -2 0 4 5}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_quotations",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "47f066a9b55c3d9902f286232981a12e8cc3dd1b542ce8e09e982bdfe1e71ec6",
+          "run": {
+            "exitCode": 0,
+            "stdout": "49\n真\n假\n4\n25\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "47f066a9b55c3d9902f286232981a12e8cc3dd1b542ce8e09e982bdfe1e71ec6",
+          "run": {
+            "exitCode": 0,
+            "stdout": "49\n真\n假\n4\n25\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "47f066a9b55c3d9902f286232981a12e8cc3dd1b542ce8e09e982bdfe1e71ec6",
+          "run": {
+            "exitCode": 0,
+            "stdout": "49\n真\n假\n4\n25\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "49\n真\n假\n4\n25\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "demo_square",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "3cfb969a23034893587986be40df356739c530d2dde8d8b1c11a54f36ee11456",
+          "run": {
+            "exitCode": 0,
+            "stdout": "49\n25\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "3cfb969a23034893587986be40df356739c530d2dde8d8b1c11a54f36ee11456",
+          "run": {
+            "exitCode": 0,
+            "stdout": "49\n25\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "3cfb969a23034893587986be40df356739c530d2dde8d8b1c11a54f36ee11456",
+          "run": {
+            "exitCode": 0,
+            "stdout": "49\n25\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "49\n25\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "longest_match",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b9b70ca6dc08671c1f5c345aba5a41d59c5c41d25c615faae5c16d93e95ea2cb",
+          "run": {
+            "exitCode": 0,
+            "stdout": "2\n4\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b9b70ca6dc08671c1f5c345aba5a41d59c5c41d25c615faae5c16d93e95ea2cb",
+          "run": {
+            "exitCode": 0,
+            "stdout": "2\n4\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b9b70ca6dc08671c1f5c345aba5a41d59c5c41d25c615faae5c16d93e95ea2cb",
+          "run": {
+            "exitCode": 0,
+            "stdout": "2\n4\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "2\n4\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "quotation_combinators",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "0b2371b2d687f71b030e75baa10ad81741abe7654186dd565d99fb454d3a1427",
+          "run": {
+            "exitCode": 0,
+            "stdout": "4\n25\n真\n假\n2\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "0b2371b2d687f71b030e75baa10ad81741abe7654186dd565d99fb454d3a1427",
+          "run": {
+            "exitCode": 0,
+            "stdout": "4\n25\n真\n假\n2\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "0b2371b2d687f71b030e75baa10ad81741abe7654186dd565d99fb454d3a1427",
+          "run": {
+            "exitCode": 0,
+            "stdout": "4\n25\n真\n假\n2\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "4\n25\n真\n假\n2\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "runtime_iteration_effect_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "cda0ff779b4830f44e7b65dbdac8cf41da63562a519594a34204b4ef712a367a",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:7: 「映」的引文必须具有(值--新值)栈效果\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "cda0ff779b4830f44e7b65dbdac8cf41da63562a519594a34204b4ef712a367a",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:7: 「映」的引文必须具有(值--新值)栈效果\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "cda0ff779b4830f44e7b65dbdac8cf41da63562a519594a34204b4ef712a367a",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:7: 「映」的引文必须具有(值--新值)栈效果\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:7: 「映」的引文必须具有(值--新值)栈效果\n"
+      }
+    },
+    {
+      "case": "runtime_non_integer_condition",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "13294001c4105eb28e009a64d9920c01a6245647135561e17ab63fc52f47a912",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:4: 「？」的条件必须是整数\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "13294001c4105eb28e009a64d9920c01a6245647135561e17ab63fc52f47a912",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:4: 「？」的条件必须是整数\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "13294001c4105eb28e009a64d9920c01a6245647135561e17ab63fc52f47a912",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:4: 「？」的条件必须是整数\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:4: 「？」的条件必须是整数\n"
+      }
+    },
+    {
+      "case": "runtime_string_build_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9e52a8b8b378c625d1cda786aba477a4beff30d70ebe6253e7e967aa93b4a9a3",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:8: 「字」的元素不是合法码点：55296\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9e52a8b8b378c625d1cda786aba477a4beff30d70ebe6253e7e967aa93b4a9a3",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:8: 「字」的元素不是合法码点：55296\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "9e52a8b8b378c625d1cda786aba477a4beff30d70ebe6253e7e967aa93b4a9a3",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:8: 「字」的元素不是合法码点：55296\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:8: 「字」的元素不是合法码点：55296\n"
+      }
+    },
+    {
+      "case": "runtime_string_slice_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "cd0cfbdb5583a6c4ab1e2c0125e48619769dc2b84d7a4195d61d6c4a55f8c007",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:8: 「截」的区间越界：2..1，码点长度 2\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "cd0cfbdb5583a6c4ab1e2c0125e48619769dc2b84d7a4195d61d6c4a55f8c007",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:8: 「截」的区间越界：2..1，码点长度 2\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "cd0cfbdb5583a6c4ab1e2c0125e48619769dc2b84d7a4195d61d6c4a55f8c007",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:8: 「截」的区间越界：2..1，码点长度 2\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:8: 「截」的区间越界：2..1，码点长度 2\n"
+      }
+    },
+    {
+      "case": "runtime_underflow",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "033de8440c14ea565589bfeb9d67a4b8f65d4b713530ea52ab0531cedffb31b8",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:2: 「加」需要2个栈值，当前只有1个\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "033de8440c14ea565589bfeb9d67a4b8f65d4b713530ea52ab0531cedffb31b8",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:2: 「加」需要2个栈值，当前只有1个\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "033de8440c14ea565589bfeb9d67a4b8f65d4b713530ea52ab0531cedffb31b8",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:2: 「加」需要2个栈值，当前只有1个\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:2: 「加」需要2个栈值，当前只有1个\n"
+      }
+    },
+    {
+      "case": "runtime_unknown_word",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "c8135f032ab4a74a021ae69856678332677c31b44cb9c87e794c2b832f4ec9a5",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:1: 未知用户词《不存在》\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "c8135f032ab4a74a021ae69856678332677c31b44cb9c87e794c2b832f4ec9a5",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:1: 未知用户词《不存在》\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "c8135f032ab4a74a021ae69856678332677c31b44cb9c87e794c2b832f4ec9a5",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:1: 未知用户词《不存在》\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:1: 未知用户词《不存在》\n"
+      }
+    },
+    {
+      "case": "runtime_utf8_decode_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "98b40c391a7ea80f6f1c59291d4c238f8b48c2b13c5710c989120afe82333e21",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:6: 「串」的字节不是合法 UTF-8\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "98b40c391a7ea80f6f1c59291d4c238f8b48c2b13c5710c989120afe82333e21",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:6: 「串」的字节不是合法 UTF-8\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "98b40c391a7ea80f6f1c59291d4c238f8b48c2b13c5710c989120afe82333e21",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:6: 「串」的字节不是合法 UTF-8\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:6: 「串」的字节不是合法 UTF-8\n"
+      }
+    },
+    {
+      "case": "runtime_vector_index_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b5687a1044fb4092110a93a28529d19f66b7c7f85f5cebb77c7742bf432b09f4",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:7: 「取」的序号越界：5，向量长度 2\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b5687a1044fb4092110a93a28529d19f66b7c7f85f5cebb77c7742bf432b09f4",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:7: 「取」的序号越界：5，向量长度 2\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b5687a1044fb4092110a93a28529d19f66b7c7f85f5cebb77c7742bf432b09f4",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:7: 「取」的序号越界：5，向量长度 2\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:7: 「取」的序号越界：5，向量长度 2\n"
+      }
+    },
+    {
+      "case": "runtime_vector_set_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "dd9422d5feee9f6df539c0a9549d24b176d921b95a1e994592eb8d913789823f",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:9: 「置」的序号越界：5，向量长度 2\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "dd9422d5feee9f6df539c0a9549d24b176d921b95a1e994592eb8d913789823f",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:9: 「置」的序号越界：5，向量长度 2\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "dd9422d5feee9f6df539c0a9549d24b176d921b95a1e994592eb8d913789823f",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:9: 「置」的序号越界：5，向量长度 2\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:9: 「置」的序号越界：5，向量长度 2\n"
+      }
+    },
+    {
+      "case": "runtime_vector_slice_error",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b2b98f46eedccc2a89cf1d637fe0b162bad92f10a103a9e86e2d58e621466092",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:9: 「片」的区间越界：2..1，向量长度 2\n"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b2b98f46eedccc2a89cf1d637fe0b162bad92f10a103a9e86e2d58e621466092",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:9: 「片」的区间越界：2..1，向量长度 2\n"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "b2b98f46eedccc2a89cf1d637fe0b162bad92f10a103a9e86e2d58e621466092",
+          "run": {
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "运行错误：source.yan:1:9: 「片」的区间越界：2..1，向量长度 2\n"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "运行错误：source.yan:1:9: 「片」的区间越界：2..1，向量长度 2\n"
+      }
+    },
+    {
+      "case": "stdio_read",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "d8b2716c30c88c8ed7ae16deaa9b97162fca102b96ea05144eff726579a7d981",
+          "run": {
+            "exitCode": 0,
+            "stdout": "言栈输入\n\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "d8b2716c30c88c8ed7ae16deaa9b97162fca102b96ea05144eff726579a7d981",
+          "run": {
+            "exitCode": 0,
+            "stdout": "言栈输入\n\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "d8b2716c30c88c8ed7ae16deaa9b97162fca102b96ea05144eff726579a7d981",
+          "run": {
+            "exitCode": 0,
+            "stdout": "言栈输入\n\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "stdin": "言栈输入\n",
+        "exitCode": 0,
+        "stdout": "言栈输入\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "stdio_read_empty",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "fadd40a4c570a15f4cfd78605ce3c0bdd005797325a1df08c98f85baf83866a6",
+          "run": {
+            "exitCode": 0,
+            "stdout": "1\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "fadd40a4c570a15f4cfd78605ce3c0bdd005797325a1df08c98f85baf83866a6",
+          "run": {
+            "exitCode": 0,
+            "stdout": "1\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "fadd40a4c570a15f4cfd78605ce3c0bdd005797325a1df08c98f85baf83866a6",
+          "run": {
+            "exitCode": 0,
+            "stdout": "1\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "1\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "stdio_stderr",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "7fca6f4cbcc2fac3130cb7ddbc5d6690ce5e0dc072604d956c74b581dd804e51",
+          "run": {
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "警告"
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "7fca6f4cbcc2fac3130cb7ddbc5d6690ce5e0dc072604d956c74b581dd804e51",
+          "run": {
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "警告"
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "7fca6f4cbcc2fac3130cb7ddbc5d6690ce5e0dc072604d956c74b581dd804e51",
+          "run": {
+            "exitCode": 0,
+            "stdout": "",
+            "stderr": "警告"
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "警告"
+      }
+    },
+    {
+      "case": "stdio_write",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "24c8ef5d5b708a9c4b0799f7fafe627a6e0b337064b90ef4cc065747aa83b4c5",
+          "run": {
+            "exitCode": 0,
+            "stdout": "甲乙",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "24c8ef5d5b708a9c4b0799f7fafe627a6e0b337064b90ef4cc065747aa83b4c5",
+          "run": {
+            "exitCode": 0,
+            "stdout": "甲乙",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "24c8ef5d5b708a9c4b0799f7fafe627a6e0b337064b90ef4cc065747aa83b4c5",
+          "run": {
+            "exitCode": 0,
+            "stdout": "甲乙",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "甲乙",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "string_utf8_ops",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "f8b912b93bd2ac6d69a6c0c9ba5e80746c941c50a12f893f54b51d4c728e78fb",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{97 128512}\na😀\n1\n\r\n\n😀\n言栈\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "f8b912b93bd2ac6d69a6c0c9ba5e80746c941c50a12f893f54b51d4c728e78fb",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{97 128512}\na😀\n1\n\r\n\n😀\n言栈\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "f8b912b93bd2ac6d69a6c0c9ba5e80746c941c50a12f893f54b51d4c728e78fb",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{97 128512}\na😀\n1\n\r\n\n😀\n言栈\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "{97 128512}\na😀\n1\n\r\n\n😀\n言栈\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "syntax_empty_statement",
+      "kind": "compile-error",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 1,
+          "compileStderr": "语法错误：source.yan:1:3: 不允许空语句\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c2",
+          "compileExit": 1,
+          "compileStderr": "语法错误：source.yan:1:3: 不允许空语句\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c3",
+          "compileExit": 1,
+          "compileStderr": "语法错误：source.yan:1:3: 不允许空语句\n",
+          "compiledBytes": 0
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "语法错误：source.yan:1:3: 不允许空语句\n"
+      }
+    },
+    {
+      "case": "syntax_unclosed_string",
+      "kind": "compile-error",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 1,
+          "compileStderr": "语法错误：source.yan:1:1: 字符串不能跨行或缺少」\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c2",
+          "compileExit": 1,
+          "compileStderr": "语法错误：source.yan:1:1: 字符串不能跨行或缺少」\n",
+          "compiledBytes": 0
+        },
+        {
+          "gen": "c3",
+          "compileExit": 1,
+          "compileStderr": "语法错误：source.yan:1:1: 字符串不能跨行或缺少」\n",
+          "compiledBytes": 0
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "语法错误：source.yan:1:1: 字符串不能跨行或缺少」\n"
+      }
+    },
+    {
+      "case": "unicode_whitespace",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "4ae658fa3874de4145f5dbf1077ac5b8ed1a446a901ec520844208725e39061a",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n3\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "4ae658fa3874de4145f5dbf1077ac5b8ed1a446a901ec520844208725e39061a",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n3\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "4ae658fa3874de4145f5dbf1077ac5b8ed1a446a901ec520844208725e39061a",
+          "run": {
+            "exitCode": 0,
+            "stdout": "3\n3\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "3\n3\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "vector_format",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "8b16ef135999f7346630a9529c2172235cf8daf8f63eb3e3941df54448232be0",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{1 「文」 {2 3}}\n0\n{1 2 3 4}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "8b16ef135999f7346630a9529c2172235cf8daf8f63eb3e3941df54448232be0",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{1 「文」 {2 3}}\n0\n{1 2 3 4}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "8b16ef135999f7346630a9529c2172235cf8daf8f63eb3e3941df54448232be0",
+          "run": {
+            "exitCode": 0,
+            "stdout": "{1 「文」 {2 3}}\n0\n{1 2 3 4}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "{1 「文」 {2 3}}\n0\n{1 2 3 4}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "vector_sequence_ops",
+      "kind": "compiled",
+      "generations": [
+        {
+          "gen": "c1",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "515dee7b0d6a3b410977d7519d5bba22d329f0ec2685d75e3b88f6173bcf0f2b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "2\n{1 2 3}\n{2 3}\n1\n2\n3\n{2 4 6}\n{}\n{1 9 3}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c2",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "515dee7b0d6a3b410977d7519d5bba22d329f0ec2685d75e3b88f6173bcf0f2b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "2\n{1 2 3}\n{2 3}\n1\n2\n3\n{2 4 6}\n{}\n{1 9 3}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "gen": "c3",
+          "compileExit": 0,
+          "compileStderr": "",
+          "compiledBytes": 599261,
+          "valid": true,
+          "sha256": "515dee7b0d6a3b410977d7519d5bba22d329f0ec2685d75e3b88f6173bcf0f2b",
+          "run": {
+            "exitCode": 0,
+            "stdout": "2\n{1 2 3}\n{2 3}\n1\n2\n3\n{2 4 6}\n{}\n{1 9 3}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "expected": {
+        "args": [
+          "source.yan"
+        ],
+        "exitCode": 0,
+        "stdout": "2\n{1 2 3}\n{2 3}\n1\n2\n3\n{2 4 6}\n{}\n{1 9 3}\n",
+        "stderr": ""
+      }
+    }
+  ]
+}

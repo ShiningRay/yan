@@ -1,0 +1,13 @@
+clean dir: /tmp/yanstack-clean.KTcK5D
+PATH: /tmp/yanstack-clean.KTcK5D/bin
+node lookup under clean PATH: <not found>
+wasmtime Python runtime version: 51.0.0
+S bytes:   362501
+C1 -> C2 exit=0 bytes=  599261 elapsed=1.36s
+C2 -> C3 exit=0 bytes=  599261 elapsed=3.33s
+C1.wasm 592260 e1bfddf7dceee01c94132f5f59cf051c17760a631ca3d179d6f958a446da5782
+C2.out.wasm 599261 d2ea3cac59accab7d42f767627a8414035c545a8d1021d35b0448311d5f5e42c
+C3.out.wasm 599261 d2ea3cac59accab7d42f767627a8414035c545a8d1021d35b0448311d5f5e42c
+expected-C2.wasm 599261 d2ea3cac59accab7d42f767627a8414035c545a8d1021d35b0448311d5f5e42c
+C2==C3 True
+C2==expected-C2 True

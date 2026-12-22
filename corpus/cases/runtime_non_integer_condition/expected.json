@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "运行错误：source.yan:1:4: 「？」的条件必须是整数\n"
+}

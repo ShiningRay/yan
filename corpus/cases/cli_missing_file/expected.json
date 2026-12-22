@@ -1,0 +1,8 @@
+{
+  "args": [
+    "不存在.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "错误：无法读取不存在.yan：ENOENT: no such file or directory, open '不存在.yan'\n"
+}

@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "运行错误：source.yan:1:8: 「字」的元素不是合法码点：55296\n"
+}

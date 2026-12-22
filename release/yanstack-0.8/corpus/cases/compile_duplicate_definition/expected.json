@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "编译错误：source.yan:1:10: 重复定义《甲》，词典编译存在歧义\n"
+}

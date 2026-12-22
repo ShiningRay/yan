@@ -1,0 +1,15 @@
+{
+  "entry": "examples/modules/main.yan",
+  "linkedSource": "/tmp/linked-main.yan",
+  "linkedSourceBytes": 509,
+  "c1Seconds": null,
+  "c2Seconds": null,
+  "compiledBytes": 599261,
+  "compiledEqual": true,
+  "compiledSha256": "dd4305d5916fa7a47f0d5d711e396f4e2a5555180654fdfce5aa2dd4899381af",
+  "runExit": 0,
+  "runStdout": "{1 3 3 5 9}\n",
+  "runStderr": "",
+  "referenceStdout": "{1 3 3 5 9}\n",
+  "passed": true
+}

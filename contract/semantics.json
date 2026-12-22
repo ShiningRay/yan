@@ -1,0 +1,126 @@
+{
+  "language": "言栈",
+  "version": "0.8",
+  "spec": "SPEC.md",
+  "source": {
+    "encoding": "UTF-8",
+    "extension": ".yan",
+    "lineEndings": "词法前将 CRLF 与 CR 规范为 LF",
+    "positions": "按 Unicode 码点计数，行号与列号从 1 开始"
+  },
+  "values": [
+    {
+      "name": "integer",
+      "representation": "bigint",
+      "detail": "任意精度，无固定位宽溢出"
+    },
+    {
+      "name": "string",
+      "representation": "JavaScript string",
+      "detail": "「」包裹，不支持转义或跨行"
+    },
+    {
+      "name": "quotation",
+      "representation": "AST 节点对象",
+      "detail": "[…]，等号比较采用对象同一性"
+    },
+    {
+      "name": "vector",
+      "representation": "AST 节点对象",
+      "detail": "{…}，等号比较采用对象同一性"
+    }
+  ],
+  "errors": [
+    {
+      "category": "语法错误",
+      "class": "YanSyntaxError"
+    },
+    {
+      "category": "编译错误",
+      "class": "YanCompileError"
+    },
+    {
+      "category": "运行错误",
+      "class": "YanRuntimeError"
+    }
+  ],
+  "cli": {
+    "usage": "node yanstack.mjs <UTF-8源文件>",
+    "exitCodes": {
+      "success": 0,
+      "sourceOrRuntimeFailure": 1,
+      "usageError": 2
+    },
+    "stdout": "仅程序输出",
+    "stderr": "诊断与用法，不含 Node.js traceback"
+  },
+  "lexical": {
+    "primitives": [
+      "复",
+      "弃",
+      "换",
+      "轮",
+      "挑",
+      "加",
+      "减",
+      "乘",
+      "=",
+      ">",
+      "<",
+      "≥",
+      "≤",
+      "调",
+      "择",
+      "双",
+      "长",
+      "首",
+      "尾",
+      "单",
+      "接",
+      "滤",
+      "取",
+      "添",
+      "片",
+      "遍",
+      "映",
+      "置",
+      "码",
+      "字",
+      "节",
+      "串",
+      "截",
+      "拼",
+      "读",
+      "写",
+      "警",
+      "！"
+    ],
+    "structures": [
+      "词",
+      "毕",
+      "？",
+      "[",
+      "]",
+      "{",
+      "}"
+    ],
+    "textPrimitiveAliases": {
+      "大于等于": "≥",
+      "小于等于": "≤",
+      "大于": ">",
+      "小于": "<"
+    },
+    "chineseDigits": {
+      "零": "0",
+      "一": "1",
+      "二": "2",
+      "三": "3",
+      "四": "4",
+      "五": "5",
+      "六": "6",
+      "七": "7",
+      "八": "8",
+      "九": "9"
+    }
+  }
+}

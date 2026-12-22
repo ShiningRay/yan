@@ -1,0 +1,6 @@
+{
+  "args": [],
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "用法：node yanstack.mjs <UTF-8源文件>\n"
+}

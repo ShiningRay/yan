@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 0,
+  "stdout": "{1 「文」 {2 3}}\n0\n{1 2 3 4}\n",
+  "stderr": ""
+}

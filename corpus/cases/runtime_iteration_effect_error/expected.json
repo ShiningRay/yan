@@ -1,0 +1,8 @@
+{
+  "args": [
+    "source.yan"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "运行错误：source.yan:1:7: 「映」的引文必须具有(值--新值)栈效果\n"
+}
