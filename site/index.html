@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>言栈 Yan — 把中文写成程序 · 中文串联语言</title>
+  <meta name="description" content="Yan（言栈）是一门无需空格的中文串联语言：以汉字为词、以数据栈为纸。内置在线 Playground，打开浏览器就能写代码并运行。">
+  <meta name="theme-color" content="#f4eee2">
+  <meta property="og:title" content="言栈 Yan — 把中文写成程序">
+  <meta property="og:description" content="无需空格的中文串联语言，内置浏览器内运行的在线 Playground。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#playground">跳到在线演练场</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="言栈 Yan 首页">
+        <span class="brand-seal" aria-hidden="true">言</span>
+        <span class="brand-name">言栈 <em>Yan</em></span>
+        <span class="brand-ver">0.8</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#playground">演练场</a>
+        <a href="#features">特性</a>
+        <a href="#syntax">语法</a>
+        <a href="#primitives">原语</a>
+        <a href="#inside">实现</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/ShiningRay/yan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YAN 0.8 · 中文串联语言</p>
+          <h1 id="hero-title">把中文，<br><span class="mark">写成程序。</span></h1>
+          <p class="hero-lede">Yan（言栈）是一门无需空格的中文串联语言。字面量、单字原语与用户词共享同一张数据栈，从左到右书写，就是执行顺序——没有运算符优先级，也没有表达式括号。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#playground">在线试一试 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-quiet" href="https://github.com/ShiningRay/yan" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>0</strong> 第三方依赖</li>
+            <li><strong>BigInt</strong> 任意精度整数</li>
+            <li><strong>Wasm</strong> 三代自举</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card-head"><span class="win-dots"><i></i><i></i><i></i></span><span class="hero-file">平方.yan</span></div>
+            <pre class="code hero-code"><code data-yan>词《平方》——复乘毕。
+
+七平方！
+三平方，四平方，加！</code></pre>
+            <div class="hero-card-out"><span class="out-label">输出</span><span class="out-pill">49</span><span class="out-pill">25</span></div>
+          </div>
+          <span class="hero-stamp">言</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="prim-band" aria-hidden="true">
+      <div class="container prim-band-inner">
+        <span class="prim-band-label">单字原语</span>
+        <span class="prim-band-words"><b>复</b><b>弃</b><b>换</b><b>轮</b><b>挑</b><b>加</b><b>减</b><b>乘</b><b>=</b><b>&gt;</b><b>&lt;</b><b>≥</b><b>≤</b><b>调</b><b>择</b><b>双</b><b>长</b><b>首</b><b>尾</b><b>单</b><b>接</b><b>滤</b><b>取</b><b>添</b><b>片</b><b>遍</b><b>映</b><b>置</b><b>码</b><b>字</b><b>节</b><b>串</b><b>截</b><b>拼</b><b>读</b><b>写</b><b>警</b><b>！</b></span>
+      </div>
+    </div>
+
+    <section class="section playground" id="playground" aria-labelledby="playground-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">在线演练场 · Playground</p>
+            <h2 id="playground-title">写下，运行，<span class="mark">立刻看见结果</span></h2>
+          </div>
+          <p class="section-lede">无需安装。这里的编辑器直接调用 Yan 的参考解释器 <code>core.mjs</code>，在你的浏览器里运行；程序隔离在 Web Worker 中，错误带行列号，死循环 5 秒后自动停止。</p>
+        </div>
+
+        <div class="pg-card" id="pg-card">
+          <div class="pg-toolbar">
+            <div class="pg-examples" id="pg-examples" aria-label="示例程序"></div>
+            <div class="pg-actions">
+              <button type="button" class="btn-ghost-dark" id="pg-reset" title="恢复当前示例代码">↺ 重置</button>
+              <button type="button" class="btn-run" id="pg-run"><span class="run-icon" aria-hidden="true">▶</span><span id="pg-run-label">运行</span><kbd id="pg-kbd">⌘↵</kbd></button>
+            </div>
+          </div>
+          <div class="pg-grid">
+            <div class="pg-editor">
+              <div class="pg-pane-head">
+                <span class="pane-file"><span class="win-dots"><i></i><i></i><i></i></span> playground.yan</span>
+                <span class="pane-hint">Tab 缩进 2 格</span>
+              </div>
+              <div class="editor-wrap">
+                <div class="gutter" id="pg-gutter" aria-hidden="true"></div>
+                <div class="code-area">
+                  <pre class="highlight" id="pg-highlight" aria-hidden="true"><code></code></pre>
+                  <textarea id="pg-code" class="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Yan 源代码编辑器"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="pg-console">
+              <div class="pg-pane-head">
+                <span class="pane-title">输出</span>
+                <span class="pg-status" id="pg-status" role="status" aria-live="polite">就绪</span>
+              </div>
+              <pre class="pg-stdout" id="pg-stdout" tabindex="0" aria-label="运行输出"></pre>
+              <details class="pg-stdin">
+                <summary>标准输入 <span class="stdin-hint">供「读」原语读取</span></summary>
+                <textarea id="pg-stdin" rows="2" spellcheck="false" aria-label="标准输入"></textarea>
+              </details>
+            </div>
+          </div>
+        </div>
+        <p class="pg-footnote">当前解释器：Yan 0.8 · 单文件程序 · 全部计算都在本机完成，代码不会上传。</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">为什么是 Yan</p>
+            <h2 id="features-title">像说话一样，把程序串起来</h2>
+          </div>
+          <p class="section-lede">受 Forth 与 Factor 启发的串联（concatenative）语言：不写嵌套的「怎么算」，而是把词沿着数据栈一个接一个排好。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-num">01</span>
+            <h3>中文即语法</h3>
+            <p>字面量、单字原语与用户词都使用汉字与全角标点。半角空格、全角空格、制表符、换行以及「，」「、」都是词界，写下的中文读起来就是代码本身。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">02</span>
+            <h3>没有括号的秩序</h3>
+            <p>Yan 是串联语言：值在共享数据栈上传递，操作按书写顺序从左到右执行。没有运算符优先级，也没有表达式括号；栈顶永远在右边。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">03</span>
+            <h3>裸词按最长匹配</h3>
+            <p>调用用户词可以省去书名号。编译器在同一位置有多个候选时取最长项：《数据库》先于《数据》，《数据》先于《数》；显式《名称》则精确调用。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">04</span>
+            <h3>引文是一等值</h3>
+            <p>[…] 把一段程序变成可传递的值。调、择、双执行或选择引文，映、滤、遍把引文作用到向量每一项，组合出更复杂的抽象。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">05</span>
+            <h3>任意精度，严格边界</h3>
+            <p>整数基于 BigInt，没有固定位宽溢出；字符串按 Unicode 码点与严格 UTF-8 处理。原语先检查操作数再执行，错误分为语法、编译、运行三类并带行列号。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-num">06</span>
+            <h3>可自举，也可上 Wasm</h3>
+            <p>除 Node.js 参考解释器外，仓库包含自写的词法、语法、编译与 Wasm 后端；自举编译器在 WASI 下完成 C1→C2→C3 三代不动点，测试与黄金语料持续校验行为。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="syntax" aria-labelledby="syntax-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">语言速览</p>
+            <h2 id="syntax-title">七段程序，读懂 Yan</h2>
+          </div>
+          <p class="section-lede">下方每段代码都经过参考解释器实际运行，输出原样呈现。你也可以把任意一段贴进上面的演练场继续修改。</p>
+        </div>
+        <div class="snippet-grid">
+          <article class="snippet-card">
+            <div class="snippet-head"><span class="snippet-idx">01</span><h3>定义与调用</h3></div>
+            <p class="snippet-desc">用 <code>词《名称》——词体毕。</code> 定义用户词；调用可保留书名号，也可裸写。定义本身不执行，调用时在当前数据栈上依次执行词体。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan>词《平方》——复乘毕。
+七平方！
+七《平方》！</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">49
+49</pre>
+            </div>
+          </article>
+
+          <article class="snippet-card">
+            <div class="snippet-head"><span class="snippet-idx">02</span><h3>字面量与栈</h3></div>
+            <p class="snippet-desc">整数是任意精度；<code>零</code>到<code>九</code>是单个中文字面量。二元运算左值先入栈：<code>三二减</code> 即 3 − 2。栈顶在右侧，<code>！</code> 弹出并输出栈顶。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan>三二减！
+零九加！
+九复乘！
+123456789012345678901234567890 1加！</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">1
+9
+81
+123456789012345678901234567891</pre>
+            </div>
+          </article>
+
+          <article class="snippet-card">
+            <div class="snippet-head"><span class="snippet-idx">03</span><h3>条件：两个分号</h3></div>
+            <p class="snippet-desc"><code>？</code> 弹出整数条件：0 为假、非零为真。第一个 <code>；</code> 分隔真、假分支，第二个 <code>；</code> 结束条件；没有假分支时也要写两个分号。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan>一？「真」！；「假」！；。
+零？「真」！；「假」！；。</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">真
+假</pre>
+            </div>
+          </article>
+
+          <article class="snippet-card">
+            <div class="snippet-head"><span class="snippet-idx">04</span><h3>引文与组合子</h3></div>
+            <p class="snippet-desc"><code>[…]</code> 把一段程序变成栈上的引文值。<code>调</code> 执行它，<code>择</code> 按条件二选一，<code>双</code> 把两个引文作用在同一份输入上并依次留下两个结果。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan>七[复乘]调！
+一[「真」][「假」]择！
+零[「真」][「假」]择！
+五[复乘][一减]双！！</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">49
+真
+假
+4
+25</pre>
+            </div>
+          </article>
+
+          <article class="snippet-card">
+            <div class="snippet-head"><span class="snippet-idx">05</span><h3>向量与字符串</h3></div>
+            <p class="snippet-desc"><code>{…}</code> 构造向量，<code>映</code> 把引文映射到每一项，<code>滤</code> 保留使条件非零的项；字符串用 <code>「…」</code>，<code>拼</code> 连接两串。字符串打印时不带引号。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan>{1 2 3 4 5}[复乘]映！
+{1 2 3 4 5}[三大于]滤！
+「你好」「世界」拼！</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">{1 4 9 16 25}
+{4 5}
+你好世界</pre>
+            </div>
+          </article>
+
+          <article class="snippet-card">
+            <div class="snippet-head"><span class="snippet-idx">06</span><h3>词法：最长匹配</h3></div>
+            <p class="snippet-desc">裸词按词典做最长匹配：同一位置有多个可匹配词时取最长项，因此「数据库数」先取《数据库》、再取《数》。显式 <code>《名称》</code> 不参与切分。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan>词《数》——一毕。
+词《数据》——二毕。
+词《数据库》——三毕。
+数据库！
+数据！
+数！
+数据库数！</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">3
+2
+1
+1</pre>
+            </div>
+          </article>
+
+          <article class="snippet-card wide">
+            <div class="snippet-head"><span class="snippet-idx">07</span><h3>完整程序：函数式快速排序</h3></div>
+            <p class="snippet-desc">用纯 Yan 实现快速排序：首项作为枢轴，两次 <code>滤</code> 分出小于与大于等于枢轴的两段，递归排序后合并。重复值进入「大于等于」一侧，空向量与单元素向量直接返回；全程不修改原向量。</p>
+            <div class="snippet-body">
+              <span class="tag">代码</span>
+              <pre class="code"><code data-yan># 函数式快速排序：首项为枢轴，左侧小于枢轴，右侧大于等于枢轴。
+# 复长1大于？：长度不超过1时直接返回原向量。
+词《快排》——
+复长1大于？
+# 复首换尾：向量 → 枢轴、余下向量。
+复首换尾
+# 两次滤：枢轴、余下向量 → 枢轴、小于表、大于等于表。
+复[二挑小于]滤
+换[二挑大于等于]滤
+# 交换递归：分别排序两个分区，再合并为枢轴表＋左表＋右表。
+换快排换快排
+轮单轮换接换接
+；；毕。
+
+# 边界、重复值、乱序与负数。
+{}快排！
+{1}快排！
+{5 1 9 3 3 8 2 7 0 6}快排！
+{-2 5 0 -9 4}快排！</code></pre>
+            </div>
+            <div class="snippet-out">
+              <span class="tag out-tag">输出</span>
+              <pre class="output">{}
+{1}
+{0 1 2 3 3 5 6 7 8 9}
+{-9 -2 0 4 5}</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="primitives" aria-labelledby="primitives-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">原语参考</p>
+            <h2 id="primitives-title">几十个汉字，撑起整门语言</h2>
+          </div>
+          <p class="section-lede">完整栈效果与边界规则见 <a href="https://github.com/ShiningRay/yan/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>。操作数不足时原语报错且不消耗栈值。</p>
+        </div>
+        <div class="prim-groups">
+          <article class="prim-group">
+            <h3>栈与算术</h3>
+            <dl>
+              <div><dt>复</dt><dd>复制栈顶</dd></div>
+              <div><dt>弃</dt><dd>丢弃栈顶</dd></div>
+              <div><dt>换</dt><dd>交换栈顶两项</dd></div>
+              <div><dt>轮</dt><dd>轮转栈顶三项</dd></div>
+              <div><dt>挑</dt><dd>复制自栈顶起第 N 项（序号从 0 起）</dd></div>
+              <div><dt>加 减 乘</dt><dd>整数加、减、乘，左值先入栈</dd></div>
+              <div><dt>=</dt><dd>同类型且值相等得 1，否则得 0</dd></div>
+              <div><dt>&gt; &lt; ≥ ≤</dt><dd>整数比较，真为 1；也可写 大于、小于、大于等于、小于等于</dd></div>
+            </dl>
+          </article>
+          <article class="prim-group">
+            <h3>控制与组合子</h3>
+            <dl>
+              <div><dt>？</dt><dd>弹出整数条件：0 假，非零真；分支由两个 <code>；</code> 界定</dd></div>
+              <div><dt>调</dt><dd>执行栈顶引文</dd></div>
+              <div><dt>择</dt><dd>按条件在真引文、假引文之间选择</dd></div>
+              <div><dt>双</dt><dd>两个引文作用于同一输入，依次留下两个结果</dd></div>
+              <div><dt>滤</dt><dd>按引文条件筛选向量元素，返回新向量</dd></div>
+              <div><dt>遍</dt><dd>对向量每项执行引文，净栈效果为空</dd></div>
+              <div><dt>映</dt><dd>对向量每项执行引文，收集结果为新向量</dd></div>
+            </dl>
+          </article>
+          <article class="prim-group">
+            <h3>向量</h3>
+            <dl>
+              <div><dt>长</dt><dd>元素个数</dd></div>
+              <div><dt>首</dt><dd>首项；空向量报错</dd></div>
+              <div><dt>尾</dt><dd>去掉首项后的新向量</dd></div>
+              <div><dt>单</dt><dd>包装成只含一个元素的向量</dd></div>
+              <div><dt>接</dt><dd>按顺序连接两个向量</dd></div>
+              <div><dt>取</dt><dd>取第 N 项，序号从 0 起；越界报错</dd></div>
+              <div><dt>添</dt><dd>末尾追加一个值，返回新向量</dd></div>
+              <div><dt>片</dt><dd>左闭右开切片，返回新向量</dd></div>
+              <div><dt>置</dt><dd>替换指定序号的值，返回新向量</dd></div>
+            </dl>
+          </article>
+          <article class="prim-group">
+            <h3>字符串</h3>
+            <dl>
+              <div><dt>码</dt><dd>拆为 Unicode 码点向量</dd></div>
+              <div><dt>字</dt><dd>码点向量转字符串</dd></div>
+              <div><dt>节</dt><dd>转为 UTF-8 字节向量</dd></div>
+              <div><dt>串</dt><dd>严格 UTF-8 解码，非法序列报错</dd></div>
+              <div><dt>截</dt><dd>按码点左闭右开切片</dd></div>
+              <div><dt>拼</dt><dd>连接两个字符串</dd></div>
+            </dl>
+          </article>
+          <article class="prim-group">
+            <h3>输入输出</h3>
+            <dl>
+              <div><dt>！</dt><dd>弹出并输出栈顶值，换行</dd></div>
+              <div><dt>写</dt><dd>写入标准输出，不换行</dd></div>
+              <div><dt>警</dt><dd>写入标准错误，不换行</dd></div>
+              <div><dt>读</dt><dd>读取全部剩余标准输入</dd></div>
+            </dl>
+          </article>
+          <article class="prim-group">
+            <h3>结构与字面量</h3>
+            <dl>
+              <div><dt>词</dt><dd>定义用户词：<code>词《名称》——词体毕。</code></dd></div>
+              <div><dt>[ ]</dt><dd>引文：把一段可执行代码变成栈上的值</dd></div>
+              <div><dt>{ }</dt><dd>向量字面量，可嵌套；<code>{}</code> 是空向量</dd></div>
+              <div><dt>「」</dt><dd>字符串字面量，不支持转义、不可跨行</dd></div>
+              <div><dt>零–九</dt><dd>单个中文数字字面量；<code>十</code>、<code>十二</code> 不是数字</dd></div>
+              <div><dt>？；</dt><dd>条件语句：<code>？真分支；假分支；</code>，两个分号缺一不可</dd></div>
+              <div><dt>#</dt><dd>行注释，从 <code>#</code> 到行尾</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="inside" aria-labelledby="inside-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">实现与状态</p>
+            <h2 id="inside-title">从参考解释器，到三代自举</h2>
+          </div>
+          <p class="section-lede">仓库同时包含可读的 Node.js 参考实现，以及自写编译器与 Wasm 后端；两者用同一套黄金语料与语义清单互相校验。</p>
+        </div>
+        <div class="pipeline" role="img" aria-label="Yan 源文件依次经过词法分析、语法分析、最长匹配编译与栈式求值">
+          <div class="pipe-step"><span class="pipe-num">01</span><strong>源文件</strong><span>UTF-8 · .yan</span></div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step"><span class="pipe-num">02</span><strong>词法 Lexer</strong><span>令牌、行列位置</span></div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step"><span class="pipe-num">03</span><strong>语法 Parser</strong><span>定义、条件、引文、向量</span></div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step"><span class="pipe-num">04</span><strong>编译 Compiler</strong><span>裸词最长匹配</span></div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step"><span class="pipe-num">05</span><strong>求值 Interpreter</strong><span>共享数据栈</span></div>
+        </div>
+        <p class="pipeline-note">Wasm 路线：自写编译器（<code>lib/*.yan</code>）以模板补丁方式生成 Wasm 模块，在 wasmtime / WASI 中运行；C1 编译自身得到 C2、再到 C3，两次独立构建哈希完全一致。Playground 运行的则是与 Node.js 参考解释器相同的 <code>core.mjs</code>。</p>
+        <div class="inside-grid">
+          <div class="stat-card"><strong>268</strong><span>项测试通过，0 失败 / 0 跳过</span></div>
+          <div class="stat-card"><strong>33</strong><span>例黄金语料，三代编译行为一致</span></div>
+          <div class="stat-card"><strong>C1→C3</strong><span>WASI 下三代自举，两次构建哈希全等</span></div>
+          <div class="stat-card"><strong>0</strong><span>第三方运行时依赖</span></div>
+        </div>
+        <div class="status-note">
+          <p><strong>当前状态（Yan 0.8）</strong> 参考解释器、自写词法/语法/编译实现与 Wasm 自举链路已完成；自写后端目前走 Wasm 模板补丁路线，从零直接生成机器码与逐字节一致仍是后续目标；模块系统（MD5）部分完成。</p>
+          <p>状态数据来自仓库 <a href="https://github.com/ShiningRay/yan/blob/main/STATUS.md" target="_blank" rel="noopener noreferrer">STATUS.md</a> 与 <a href="https://github.com/ShiningRay/yan/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>；最新结果以重新运行仓库命令为准。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <span class="brand-seal" aria-hidden="true">言</span>
+          <span class="brand-name">言栈 <em>Yan</em></span>
+        </a>
+        <p>一门用中文书写的串联语言。当前版本 0.8，源码公开在 GitHub，欢迎 Issue 与 Pull Request。</p>
+      </div>
+      <nav class="footer-links" aria-label="相关链接">
+        <div>
+          <h4>项目</h4>
+          <a href="https://github.com/ShiningRay/yan" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+          <a href="https://github.com/ShiningRay/yan/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+          <a href="https://github.com/ShiningRay/yan/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">语言规范 SPEC.md</a>
+          <a href="https://github.com/ShiningRay/yan/blob/main/MODULES.md" target="_blank" rel="noopener noreferrer">模块文档 MODULES.md</a>
+        </div>
+        <div>
+          <h4>本页</h4>
+          <a href="#playground">在线演练场</a>
+          <a href="#syntax">语法速览</a>
+          <a href="#primitives">原语参考</a>
+          <a href="#inside">实现与状态</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Yan · 言栈</span>
+      <span>Playground 在你的浏览器本地运行，源代码不会上传。</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
