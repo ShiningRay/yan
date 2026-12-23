@@ -3,6 +3,7 @@
 
 import { CHINESE_DIGITS, PRIMITIVES, TEXT_PRIMITIVES } from "./core.mjs";
 import { EXAMPLES } from "./examples.js";
+import { PRIMITIVE_HELP } from "./primitives.js";
 
 const ESCAPE_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (ch) => ESCAPE_MAP[ch]);
@@ -56,6 +57,162 @@ function highlight(source) {
 for (const element of document.querySelectorAll("[data-yan]")) {
   element.innerHTML = highlight(element.textContent);
 }
+
+// ---------- 单字原语悬停帮助 ----------
+
+const bandEl = document.getElementById("prim-band-words");
+const tipEl = document.getElementById("prim-tip");
+const tipGlyph = document.getElementById("prim-tip-glyph");
+const tipEffect = document.getElementById("prim-tip-effect");
+const tipDesc = document.getElementById("prim-tip-desc");
+const tipAlias = document.getElementById("prim-tip-alias");
+
+const primButtons = bandEl ? [...bandEl.querySelectorAll(".prim-chip")] : [];
+let tipTarget = null;
+let pinnedChip = null;
+let hideTimer = null;
+
+function speakHelp(glyph, help) {
+  const name = help.alias ? help.alias + "（" + glyph + "）" : glyph;
+  return name + "：" + help.desc + " 栈效果 " + help.effect;
+}
+
+for (let index = 0; index < primButtons.length; index += 1) {
+  const chip = primButtons[index];
+  const glyph = chip.dataset.prim;
+  const help = PRIMITIVE_HELP[glyph];
+  if (help) chip.setAttribute("aria-label", speakHelp(glyph, help));
+  chip.tabIndex = index === 0 ? 0 : -1;
+}
+
+function showTip(chip) {
+  if (!chip) return;
+  const glyph = chip.dataset.prim;
+  const help = PRIMITIVE_HELP[glyph];
+  if (!help) return;
+  if (hideTimer !== null) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+  if (pinnedChip && pinnedChip !== chip) pinnedChip = null;
+  tipGlyph.textContent = glyph;
+  tipEffect.textContent = help.effect;
+  tipDesc.textContent = help.desc;
+  if (help.alias) {
+    tipAlias.textContent = "也可写作「" + help.alias + "」";
+    tipAlias.hidden = false;
+  } else {
+    tipAlias.textContent = "";
+    tipAlias.hidden = true;
+  }
+  tipTarget = chip;
+  tipEl.hidden = false;
+  positionTip(chip);
+  for (const item of primButtons) item.classList.toggle("is-active", item === chip);
+}
+
+function hideTip(force = false) {
+  if (!force && (pinnedChip || primButtons.includes(document.activeElement))) return;
+  if (hideTimer !== null) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+  tipTarget = null;
+  tipEl.hidden = true;
+  for (const item of primButtons) item.classList.remove("is-active");
+}
+
+function scheduleHide() {
+  if (hideTimer !== null) clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    hideTimer = null;
+    hideTip(false);
+  }, 90);
+}
+
+function positionTip(chip) {
+  const gap = 10;
+  const margin = 12;
+  const rect = chip.getBoundingClientRect();
+  const tipRect = tipEl.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  let placement = "bottom";
+  if (rect.bottom + gap + tipRect.height > vh - margin && rect.top - gap - tipRect.height >= margin) {
+    placement = "top";
+  }
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  left = Math.max(margin, Math.min(left, vw - tipRect.width - margin));
+  let top = placement === "bottom" ? rect.bottom + gap : rect.top - gap - tipRect.height;
+  top = Math.max(margin, Math.min(top, vh - tipRect.height - margin));
+  const arrowX = Math.max(14, Math.min(tipRect.width - 14, rect.left + rect.width / 2 - left));
+  tipEl.style.left = Math.round(left) + "px";
+  tipEl.style.top = Math.round(top) + "px";
+  tipEl.style.setProperty("--arrow-x", Math.round(arrowX) + "px");
+  tipEl.dataset.placement = placement;
+}
+
+for (const chip of primButtons) {
+  chip.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") showTip(chip);
+  });
+  chip.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") scheduleHide();
+  });
+  chip.addEventListener("focus", () => showTip(chip));
+  chip.addEventListener("blur", scheduleHide);
+  chip.addEventListener("click", () => {
+    if (pinnedChip === chip) {
+      pinnedChip = null;
+      hideTip(true);
+      return;
+    }
+    pinnedChip = chip;
+    showTip(chip);
+  });
+}
+
+if (bandEl) {
+  bandEl.addEventListener("keydown", (event) => {
+    const currentIndex = primButtons.indexOf(document.activeElement);
+    if (currentIndex === -1) return;
+    let nextIndex = null;
+    if (event.key === "ArrowRight") nextIndex = Math.min(primButtons.length - 1, currentIndex + 1);
+    else if (event.key === "ArrowLeft") nextIndex = Math.max(0, currentIndex - 1);
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = primButtons.length - 1;
+    if (nextIndex === null || nextIndex === currentIndex) return;
+    event.preventDefault();
+    primButtons[currentIndex].tabIndex = -1;
+    const next = primButtons[nextIndex];
+    next.tabIndex = 0;
+    next.focus();
+    showTip(next);
+  });
+}
+
+document.addEventListener("pointerdown", (event) => {
+  if (!pinnedChip) return;
+  if (event.target instanceof Element && event.target.closest(".prim-chip")) return;
+  pinnedChip = null;
+  hideTip(true);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || (!pinnedChip && !tipTarget)) return;
+  pinnedChip = null;
+  hideTip(true);
+});
+
+window.addEventListener("scroll", () => {
+  if (tipEl.hidden) return;
+  pinnedChip = null;
+  hideTip(true);
+}, { passive: true });
+
+window.addEventListener("resize", () => {
+  if (tipTarget && !tipEl.hidden) positionTip(tipTarget);
+});
 
 // ---------- Playground ----------
 

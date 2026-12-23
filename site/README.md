@@ -3,6 +3,7 @@
 自包含静态站，无构建步骤与第三方依赖，可由任意静态服务器托管。
 
 - `index.html` / `styles.css` / `app.js`：介绍页与 Playground 界面
+- `primitives.js`：单字原语的栈效果与帮助文案，供横带悬停提示使用
 - `playground-worker.js`：在 Web Worker 中加载 `core.mjs` 并执行用户代码
 - `core.mjs`、`examples.js`：由 `node tools/build-site.mjs` 从仓库生成，请勿手改
 - `favicon.svg`：站点图标

@@ -64,12 +64,51 @@
       </div>
     </section>
 
-    <div class="prim-band" aria-hidden="true">
+    <section class="prim-band" aria-labelledby="prim-band-label">
       <div class="container prim-band-inner">
-        <span class="prim-band-label">单字原语</span>
-        <span class="prim-band-words"><b>复</b><b>弃</b><b>换</b><b>轮</b><b>挑</b><b>加</b><b>减</b><b>乘</b><b>=</b><b>&gt;</b><b>&lt;</b><b>≥</b><b>≤</b><b>调</b><b>择</b><b>双</b><b>长</b><b>首</b><b>尾</b><b>单</b><b>接</b><b>滤</b><b>取</b><b>添</b><b>片</b><b>遍</b><b>映</b><b>置</b><b>码</b><b>字</b><b>节</b><b>串</b><b>截</b><b>拼</b><b>读</b><b>写</b><b>警</b><b>！</b></span>
+        <span class="prim-band-label" id="prim-band-label">单字原语 <em>悬停或点按查看说明</em></span>
+        <div class="prim-band-words" id="prim-band-words" role="group" aria-label="单字原语速查">
+          <button type="button" class="prim-chip" data-prim="复">复</button>
+          <button type="button" class="prim-chip" data-prim="弃">弃</button>
+          <button type="button" class="prim-chip" data-prim="换">换</button>
+          <button type="button" class="prim-chip" data-prim="轮">轮</button>
+          <button type="button" class="prim-chip" data-prim="挑">挑</button>
+          <button type="button" class="prim-chip" data-prim="加">加</button>
+          <button type="button" class="prim-chip" data-prim="减">减</button>
+          <button type="button" class="prim-chip" data-prim="乘">乘</button>
+          <button type="button" class="prim-chip" data-prim="=">=</button>
+          <button type="button" class="prim-chip" data-prim="&gt;">&gt;</button>
+          <button type="button" class="prim-chip" data-prim="&lt;">&lt;</button>
+          <button type="button" class="prim-chip" data-prim="≥">≥</button>
+          <button type="button" class="prim-chip" data-prim="≤">≤</button>
+          <button type="button" class="prim-chip" data-prim="调">调</button>
+          <button type="button" class="prim-chip" data-prim="择">择</button>
+          <button type="button" class="prim-chip" data-prim="双">双</button>
+          <button type="button" class="prim-chip" data-prim="长">长</button>
+          <button type="button" class="prim-chip" data-prim="首">首</button>
+          <button type="button" class="prim-chip" data-prim="尾">尾</button>
+          <button type="button" class="prim-chip" data-prim="单">单</button>
+          <button type="button" class="prim-chip" data-prim="接">接</button>
+          <button type="button" class="prim-chip" data-prim="滤">滤</button>
+          <button type="button" class="prim-chip" data-prim="取">取</button>
+          <button type="button" class="prim-chip" data-prim="添">添</button>
+          <button type="button" class="prim-chip" data-prim="片">片</button>
+          <button type="button" class="prim-chip" data-prim="遍">遍</button>
+          <button type="button" class="prim-chip" data-prim="映">映</button>
+          <button type="button" class="prim-chip" data-prim="置">置</button>
+          <button type="button" class="prim-chip" data-prim="码">码</button>
+          <button type="button" class="prim-chip" data-prim="字">字</button>
+          <button type="button" class="prim-chip" data-prim="节">节</button>
+          <button type="button" class="prim-chip" data-prim="串">串</button>
+          <button type="button" class="prim-chip" data-prim="截">截</button>
+          <button type="button" class="prim-chip" data-prim="拼">拼</button>
+          <button type="button" class="prim-chip" data-prim="读">读</button>
+          <button type="button" class="prim-chip" data-prim="写">写</button>
+          <button type="button" class="prim-chip" data-prim="警">警</button>
+          <button type="button" class="prim-chip" data-prim="！">！</button>
+        </div>
       </div>
-    </div>
+    </section>
 
     <section class="section playground" id="playground" aria-labelledby="playground-title">
       <div class="container">
@@ -471,6 +510,16 @@
       <span>Playground 在你的浏览器本地运行，源代码不会上传。</span>
     </div>
   </footer>
+
+  <div class="prim-tip" id="prim-tip" role="tooltip" aria-hidden="true" hidden>
+    <div class="prim-tip-head">
+      <span class="prim-tip-glyph" id="prim-tip-glyph"></span>
+      <span class="prim-tip-kind">单字原语 · 帮助</span>
+    </div>
+    <p class="prim-tip-effect" id="prim-tip-effect"></p>
+    <p class="prim-tip-desc" id="prim-tip-desc"></p>
+    <p class="prim-tip-alias" id="prim-tip-alias" hidden></p>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
