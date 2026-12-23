@@ -726,7 +726,8 @@ code {
   color: #2e6f5a;
 }
 
-.tok-word {
+.tok-word,
+.tok-user {
   color: #9a6a1f;
   font-weight: 600;
 }
@@ -1016,7 +1017,7 @@ code {
   overflow: hidden;
   background: #16130f;
   color: #e9e2d4;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .highlight code {
@@ -1048,7 +1049,8 @@ code {
   color: #a8c98a;
 }
 
-.pg-card .tok-word {
+.pg-card .tok-word,
+.pg-card .tok-user {
   color: #e5b567;
 }
 
@@ -1069,6 +1071,14 @@ code {
 
 .pg-card .tok-num {
   color: #7fc8d8;
+}
+
+#pg-highlight .tok-prim.is-active,
+#pg-highlight .tok-user.is-active,
+#pg-highlight .tok-word.is-active {
+  border-radius: 4px;
+  background: rgba(255, 142, 116, 0.2);
+  box-shadow: 0 0 0 1px rgba(255, 142, 116, 0.35);
 }
 
 .pg-status {

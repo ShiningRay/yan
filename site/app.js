@@ -12,20 +12,16 @@ const escapeRegExp = (text) => text.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
 const primitiveAlternatives = [...PRIMITIVES].sort((a, b) => b.length - a.length).map(escapeRegExp);
 const aliasAlternatives = [...TEXT_PRIMITIVES.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp);
 const digitClass = [...CHINESE_DIGITS.keys()].map(escapeRegExp).join("");
-const TOKEN_PATTERN = new RegExp(
-  [
-    "(#[^\\n]*)",
-    "(「[^」\\n]*」?)",
-    "(《[^》\\n]*》?)",
-    "(——|词|毕)",
-    "(" + [...aliasAlternatives, ...primitiveAlternatives].join("|") + ")",
-    "(？|；|[\\[\\]{}])",
-    "(-?\\d+)",
-    "([" + digitClass + "])",
-    "([\\s\\S])",
-  ].join("|"),
-  "g",
-);
+const BASE_TOKEN_PARTS = [
+  "(#[^\\n]*)",
+  "(「[^」\\n]*」?)",
+  "(《[^》\\n]*》?)",
+  "(——|词|毕)",
+  "(" + [...aliasAlternatives, ...primitiveAlternatives].join("|") + ")",
+  "(？|；|[\\[\\]{}])",
+  "(-?\\d+)",
+  "([" + digitClass + "])",
+];
 const TOKEN_CLASSES = [
   null,
   "tok-comment",
@@ -36,21 +32,98 @@ const TOKEN_CLASSES = [
   "tok-struct",
   "tok-num",
   "tok-num",
+  "tok-user",
   null,
 ];
 
-function highlight(source) {
+function buildTokenPattern(userWords) {
+  const names = [...userWords]
+    .filter((word) => word && !/[\\s{}]/.test(word))
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp);
+  const parts = BASE_TOKEN_PARTS.concat([
+    names.length > 0 ? "(" + names.join("|") + ")" : "((?!))",
+    "([\\s\\S])",
+  ]);
+  return new RegExp(parts.join("|"), "g");
+}
+
+const TOKEN_PATTERN = buildTokenPattern([]);
+
+function highlight(source, userWords = []) {
+  const pattern = userWords.length > 0 ? buildTokenPattern(userWords) : TOKEN_PATTERN;
   let html = "";
   let match;
-  TOKEN_PATTERN.lastIndex = 0;
-  while ((match = TOKEN_PATTERN.exec(source)) !== null) {
+  pattern.lastIndex = 0;
+  while ((match = pattern.exec(source)) !== null) {
     let group = 1;
-    while (group <= 9 && match[group] === undefined) group += 1;
+    while (group <= 10 && match[group] === undefined) group += 1;
     const text = escapeHtml(match[0]);
-    const className = group <= 9 ? TOKEN_CLASSES[group] : null;
+    const className = group <= 10 ? TOKEN_CLASSES[group] : null;
     html += className ? '<span class="' + className + '">' + text + "</span>" : text;
   }
   return html;
+}
+
+// 扫描源码中的用户词定义：名称、定义行号与去掉注释后的词体摘要。
+function scanUserWords(source) {
+  const words = new Map();
+  let index = 0;
+  while (index < source.length) {
+    const ch = source[index];
+    if (ch === "#") {
+      const newline = source.indexOf("\n", index);
+      index = newline === -1 ? source.length : newline;
+      continue;
+    }
+    if (ch === "「") {
+      const close = source.indexOf("」", index + 1);
+      if (close === -1) break;
+      index = close + 1;
+      continue;
+    }
+    if (ch === "词" && source[index + 1] === "《") {
+      const closeName = source.indexOf("》", index + 2);
+      if (closeName === -1) break;
+      const name = source.slice(index + 2, closeName);
+      if (!name || /[\n《]/.test(name)) {
+        index = closeName + 1;
+        continue;
+      }
+      let cursor = closeName + 1;
+      let end = -1;
+      while (cursor < source.length) {
+        const current = source[cursor];
+        if (current === "#") {
+          const newline = source.indexOf("\n", cursor);
+          cursor = newline === -1 ? source.length : newline;
+          continue;
+        }
+        if (current === "「") {
+          const close = source.indexOf("」", cursor + 1);
+          cursor = close === -1 ? source.length : close + 1;
+          continue;
+        }
+        if (current === "毕") {
+          end = cursor;
+          break;
+        }
+        cursor += 1;
+      }
+      const rawBody = (end === -1 ? source.slice(closeName + 1) : source.slice(closeName + 1, end))
+        .replace(/^\s*——\s*/, "")
+        .replace(/#[^\n]*/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const body = rawBody.length > 46 ? rawBody.slice(0, 46) + "…" : rawBody;
+      const line = source.slice(0, index).split("\n").length;
+      if (!words.has(name)) words.set(name, { line, body });
+      index = end === -1 ? source.length : end + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return words;
 }
 
 // 静态示例代码高亮：HTML 中保留原始文本，脚本加载后替换为着色后的标记。
@@ -63,6 +136,7 @@ for (const element of document.querySelectorAll("[data-yan]")) {
 const bandEl = document.getElementById("prim-band-words");
 const tipEl = document.getElementById("prim-tip");
 const tipGlyph = document.getElementById("prim-tip-glyph");
+const tipKind = tipEl.querySelector(".prim-tip-kind");
 const tipEffect = document.getElementById("prim-tip-effect");
 const tipDesc = document.getElementById("prim-tip-desc");
 const tipAlias = document.getElementById("prim-tip-alias");
@@ -85,30 +159,66 @@ for (let index = 0; index < primButtons.length; index += 1) {
   chip.tabIndex = index === 0 ? 0 : -1;
 }
 
-function showTip(chip) {
-  if (!chip) return;
+function bandTip(chip) {
   const glyph = chip.dataset.prim;
   const help = PRIMITIVE_HELP[glyph];
-  if (!help) return;
-  if (hideTimer !== null) {
-    clearTimeout(hideTimer);
-    hideTimer = null;
-  }
-  if (pinnedChip && pinnedChip !== chip) pinnedChip = null;
-  tipGlyph.textContent = glyph;
-  tipEffect.textContent = help.effect;
-  tipDesc.textContent = help.desc;
-  if (help.alias) {
-    tipAlias.textContent = "也可写作「" + help.alias + "」";
+  if (!help) return null;
+  return {
+    glyph,
+    kind: "单字原语 · 帮助",
+    effect: help.effect,
+    desc: help.desc,
+    footer: help.alias ? "也可写作「" + help.alias + "」" : "",
+  };
+}
+
+function fillTip(spec) {
+  tipGlyph.textContent = spec.glyph;
+  tipKind.textContent = spec.kind;
+  tipEffect.textContent = spec.effect;
+  tipDesc.textContent = spec.desc;
+  if (spec.footer) {
+    tipAlias.textContent = spec.footer;
     tipAlias.hidden = false;
   } else {
     tipAlias.textContent = "";
     tipAlias.hidden = true;
   }
+}
+
+function setActiveAnchor(anchorEl) {
+  for (const item of primButtons) item.classList.toggle("is-active", item === anchorEl);
+  for (const item of highlightEl.querySelectorAll(".is-active")) item.classList.remove("is-active");
+  if (anchorEl && highlightEl.contains(anchorEl)) anchorEl.classList.add("is-active");
+}
+
+function showTip(chip) {
+  if (!chip) return;
+  const spec = bandTip(chip);
+  if (!spec) return;
+  if (hideTimer !== null) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+  if (pinnedChip && pinnedChip !== chip) pinnedChip = null;
+  fillTip(spec);
   tipTarget = chip;
   tipEl.hidden = false;
-  positionTip(chip);
-  for (const item of primButtons) item.classList.toggle("is-active", item === chip);
+  positionTip(chip.getBoundingClientRect());
+  setActiveAnchor(chip);
+}
+
+function showEditorTip(tokenEl, spec) {
+  if (hideTimer !== null) {
+    clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+  pinnedChip = null;
+  fillTip(spec);
+  tipTarget = tokenEl;
+  tipEl.hidden = false;
+  positionTip(tokenEl.getBoundingClientRect());
+  setActiveAnchor(tokenEl);
 }
 
 function hideTip(force = false) {
@@ -120,6 +230,7 @@ function hideTip(force = false) {
   tipTarget = null;
   tipEl.hidden = true;
   for (const item of primButtons) item.classList.remove("is-active");
+  for (const item of highlightEl.querySelectorAll(".is-active")) item.classList.remove("is-active");
 }
 
 function scheduleHide() {
@@ -130,10 +241,9 @@ function scheduleHide() {
   }, 90);
 }
 
-function positionTip(chip) {
+function positionTip(rect) {
   const gap = 10;
   const margin = 12;
-  const rect = chip.getBoundingClientRect();
   const tipRect = tipEl.getBoundingClientRect();
   const vw = window.innerWidth;
   const vh = window.innerHeight;
@@ -150,6 +260,60 @@ function positionTip(chip) {
   tipEl.style.top = Math.round(top) + "px";
   tipEl.style.setProperty("--arrow-x", Math.round(arrowX) + "px");
   tipEl.dataset.placement = placement;
+}
+
+function tokenTip(tokenEl, userWords) {
+  const raw = tokenEl.textContent;
+  const isExplicit = tokenEl.classList.contains("tok-word") || tokenEl.classList.contains("tok-user");
+  let word = raw;
+  if (word.startsWith("《") && word.endsWith("》")) word = word.slice(1, -1);
+  const user = userWords.get(word);
+  if (isExplicit && user) {
+    return {
+      glyph: word,
+      kind: "用户词 · 第 " + user.line + " 行定义",
+      effect: "词《" + word + "》",
+      desc: "用户词；调用时在当前数据栈上依次执行词体。",
+      footer: user.body ? "词体：" + user.body : "",
+    };
+  }
+  if (PRIMITIVE_HELP[word]) {
+    const help = PRIMITIVE_HELP[word];
+    return {
+      glyph: word,
+      kind: "单字原语 · 帮助",
+      effect: help.effect,
+      desc: help.desc,
+      footer: help.alias ? "也可写作「" + help.alias + "」" : "",
+    };
+  }
+  const symbol = TEXT_PRIMITIVES.get(word);
+  if (symbol && PRIMITIVE_HELP[symbol]) {
+    const help = PRIMITIVE_HELP[symbol];
+    return {
+      glyph: word,
+      kind: "原语别名 · 帮助",
+      effect: help.effect,
+      desc: help.desc,
+      footer: "对应符号 " + symbol,
+    };
+  }
+  return null;
+}
+
+const TOKEN_SELECTOR = ".tok-prim, .tok-word, .tok-user";
+
+function editorTokenAt(clientX, clientY) {
+  const stack = document.elementsFromPoint(clientX, clientY);
+  for (const element of stack) {
+    if (!(element instanceof Element) || !highlightEl.contains(element)) continue;
+    if (element.matches(TOKEN_SELECTOR)) return element;
+  }
+  return null;
+}
+
+function hideEditorTip() {
+  if (tipTarget && highlightEl.contains(tipTarget)) hideTip(true);
 }
 
 for (const chip of primButtons) {
@@ -211,7 +375,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 window.addEventListener("resize", () => {
-  if (tipTarget && !tipEl.hidden) positionTip(tipTarget);
+  if (tipTarget && !tipEl.hidden) positionTip(tipTarget.getBoundingClientRect());
 });
 
 // ---------- Playground ----------
@@ -243,6 +407,7 @@ let running = false;
 let worker = null;
 let timeoutId = null;
 let placeholderEl = null;
+let userWordDefs = new Map();
 
 function showPlaceholder(text) {
   stdoutEl.textContent = "";
@@ -272,9 +437,11 @@ function setStatus(text, state) {
 }
 
 function renderEditor() {
+  hideEditorTip();
   const source = codeEl.value;
   const display = source.endsWith("\n") ? source + " " : source;
-  highlightEl.innerHTML = highlight(display);
+  userWordDefs = scanUserWords(source);
+  highlightEl.innerHTML = highlight(display, [...userWordDefs.keys()]);
   const lineCount = source.split("\n").length;
   const lines = new Array(lineCount);
   for (let index = 0; index < lineCount; index += 1) lines[index] = index + 1;
@@ -440,7 +607,31 @@ codeEl.addEventListener("input", () => {
   saveState();
 });
 
-codeEl.addEventListener("scroll", syncEditorScroll);
+codeEl.addEventListener("scroll", () => {
+  syncEditorScroll();
+  hideEditorTip();
+});
+
+codeEl.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch" || event.buttons !== 0) {
+    hideEditorTip();
+    return;
+  }
+  const tokenEl = editorTokenAt(event.clientX, event.clientY);
+  if (!tokenEl) {
+    hideEditorTip();
+    return;
+  }
+  const spec = tokenTip(tokenEl, userWordDefs);
+  if (!spec) {
+    hideEditorTip();
+    return;
+  }
+  if (tipTarget === tokenEl && !tipEl.hidden) return;
+  showEditorTip(tokenEl, spec);
+});
+
+codeEl.addEventListener("pointerleave", () => hideEditorTip());
 
 codeEl.addEventListener("keydown", (event) => {
   if (event.key === "Tab" && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
